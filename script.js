@@ -178,8 +178,8 @@ downloadBtn.addEventListener("click", function () {
   doc.setFontSize(8);
   centerText(doc, "Cash-Flow Receipt", y);
 
-  const fileName = "cash-flow-receipt-" + Date.now() + ".pdf";
-  doc.save(fileName);
+  const fileName = "cash-flow-receipt.pdf";
+doc.save(fileName);
 });
 
 expenseList.addEventListener("click", function (e) {
