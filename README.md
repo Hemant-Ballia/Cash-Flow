@@ -2,12 +2,16 @@
 
 A simple salary and expense tracker made with HTML, CSS and JavaScript.
 
-It takes salary and expense details, then shows total expense and remaining balance.
+In this project, user can save salary, add expenses, remove expenses and check the remaining balance.
 
-Data is saved in localStorage, so it does not clear after page refresh.
+The data is saved in localStorage, so it stays after refreshing the page.
 
-Chart.js is used for the expense chart.
+A pie chart is also added using Chart.js.
 
-## Run
+PDF download is added using jsPDF.
 
-Open `index.html` in browser.
+Live:
+https://cash-flow-ruddy-three.vercel.app/
+
+
+To run this project, open `index.html` in browser.
