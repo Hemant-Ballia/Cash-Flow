@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Cash-Flow</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="container">
+      <h1>Cash-Flow</h1>
+      <p>Salary and Expense Tracker</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Add Details</h2>
+
+      <form id="cashForm" class="form">
+        <div class="field salary-field">
+          <label for="salaryInput">Total Salary</label>
+
+          <div class="salary-box">
+            <input type="number" id="salaryInput" placeholder="Enter salary" min="0" step="0.01">
+            <button type="button" id="saveSalaryBtn" class="btn light-btn">Save</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="expenseName">Expense Name</label>
+          <input type="text" id="expenseName" placeholder="Enter expense name">
+        </div>
+
+        <div class="field">
+          <label for="expenseAmount">Expense Amount</label>
+          <input type="number" id="expenseAmount" placeholder="Enter amount" min="0" step="0.01">
+        </div>
+
+        <button type="submit" class="btn">Add Expense</button>
+
+        <p id="errorMsg" class="error"></p>
+      </form>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <p>Total Salary</p>
+        <h3 id="totalSalary">₹0</h3>
+      </div>
+
+      <div class="stat">
+        <p>Total Expenses</p>
+        <h3 id="totalExpense">₹0</h3>
+      </div>
+
+      <div class="stat" id="balanceBox">
+        <p>Remaining Balance</p>
+        <h3 id="balance">₹0</h3>
+      </div>
+    </section>
+
+    <p id="alertBox" class="alert">
+      Your remaining balance is below 10% of your salary.
+    </p>
+
+    <section class="card">
+      <div class="head">
+        <h2>Expenses</h2>
+        <button type="button" id="downloadBtn" class="btn light-btn">Download Report</button>
+      </div>
+
+      <ul id="expenseList" class="expense-list">
+        <li class="empty">No expenses added yet.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Chart</h2>
+
+      <div class="chart-box">
+        <canvas id="expenseChart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
