@@ -19,6 +19,11 @@ let salary = 0;
 let expenses = [];
 let chart = null;
 
+const STORAGE_KEYS = {
+  salary: "cashflow_salary",
+  expenses: "cashflow_expenses"
+};
+
 loadData();
 render();
 
@@ -179,7 +184,7 @@ downloadBtn.addEventListener("click", function () {
   centerText(doc, "Cash-Flow Receipt", y);
 
   const fileName = "cash-flow-receipt.pdf";
-doc.save(fileName);
+  doc.save(fileName);
 });
 
 expenseList.addEventListener("click", function (e) {
@@ -198,15 +203,35 @@ expenseList.addEventListener("click", function (e) {
 });
 
 function loadData() {
-  const savedSalary = localStorage.getItem("cashflow_salary");
-  const savedExpenses = localStorage.getItem("cashflow_expenses");
+  const savedSalary = localStorage.getItem(STORAGE_KEYS.salary);
+  const savedExpenses = localStorage.getItem(STORAGE_KEYS.expenses);
 
-  salary = Number(savedSalary) || 0;
+  const parsedSalary = Number(savedSalary);
+  salary = Number.isFinite(parsedSalary) && parsedSalary > 0 ? parsedSalary : 0;
 
   try {
-    expenses = savedExpenses ? JSON.parse(savedExpenses) : [];
+    const parsedExpenses = savedExpenses ? JSON.parse(savedExpenses) : [];
 
-    if (!Array.isArray(expenses)) {
+    if (Array.isArray(parsedExpenses)) {
+      expenses = parsedExpenses
+        .filter(function (expense) {
+          return (
+            expense &&
+            typeof expense.name === "string" &&
+            expense.name.trim() !== "" &&
+            Number.isFinite(Number(expense.amount)) &&
+            Number(expense.amount) > 0
+          );
+        })
+        .map(function (expense, index) {
+          return {
+            id: Number(expense.id) || Date.now() + index,
+            name: expense.name.trim(),
+            amount: Number(expense.amount),
+            date: expense.date || new Date().toLocaleString("en-IN")
+          };
+        });
+    } else {
       expenses = [];
     }
   } catch (error) {
@@ -219,8 +244,12 @@ function loadData() {
 }
 
 function saveData() {
-  localStorage.setItem("cashflow_salary", salary);
-  localStorage.setItem("cashflow_expenses", JSON.stringify(expenses));
+  try {
+    localStorage.setItem(STORAGE_KEYS.salary, String(salary));
+    localStorage.setItem(STORAGE_KEYS.expenses, JSON.stringify(expenses));
+  } catch (error) {
+    showError("Unable to save data in browser storage.");
+  }
 }
 
 function render() {
